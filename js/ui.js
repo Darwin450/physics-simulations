@@ -103,9 +103,18 @@ class UIController {
     });
     
     // Toggles de visualización
-    this.toggleVectors.addEventListener('change', (e) => this.engine.showVectors = e.target.checked);
-    this.toggleGrid.addEventListener('change', (e) => this.engine.showGrid = e.target.checked);
-    this.toggleTrail.addEventListener('change', (e) => this.engine.showTrail = e.target.checked);
+    this.toggleVectors.addEventListener('change', (e) => {
+      this.engine.showVectors = e.target.checked;
+      this.engine.render();
+    });
+    this.toggleGrid.addEventListener('change', (e) => {
+      this.engine.showGrid = e.target.checked;
+      this.engine.render();
+    });
+    this.toggleTrail.addEventListener('change', (e) => {
+      this.engine.showTrail = e.target.checked;
+      this.engine.render();
+    });
   }
   
   switchSimulation(simKey) {
@@ -313,7 +322,7 @@ class UIController {
       icon: "icon-projectile",
       title: "Tiro Parabólico",
       desc: "Estudia la trayectoria parabólica producida por la aceleración de gravedad g y la resistencia del aire.",
-      formula: "Fórmula: y(t) = y₀ + v₀y·t - ½g·t²  |  v_x = v₀·cos(θ)"
+      formula: "Fórmula: y(t) = y₀ + v₀y·t - ½g·t²  |  v_x = v₀·cos(θ) (válida sin resistencia del aire)"
     };
     
     if (simKey === 'projectile') {
@@ -321,7 +330,7 @@ class UIController {
         icon: "icon-projectile",
         title: "Tiro Parabólico",
         desc: "Estudia la trayectoria parabólica producida por la aceleración de gravedad g y la resistencia del aire.",
-        formula: "Fórmula: y(t) = y₀ + v₀y·t - ½g·t²  |  v_x = v₀·cos(θ)"
+        formula: "Fórmula: y(t) = y₀ + v₀y·t - ½g·t²  |  v_x = v₀·cos(θ) (válida sin resistencia del aire)"
       };
     } else if (simKey === 'newton') {
       info = {

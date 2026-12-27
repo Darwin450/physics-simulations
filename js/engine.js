@@ -130,6 +130,11 @@ class PhysicsEngine {
   }
   
   render() {
+    const ancho = this.activeSim?.viewWidth;
+    this.scale = ancho
+      ? Math.min(30, (this.width - this.originX - 40) / ancho)
+      : 30;
+
     if (this.activeSim && this.activeSim.useFrameTrails) {
       this.ctx.fillStyle = 'rgba(4, 6, 11, 0.14)';
       this.ctx.fillRect(0, 0, this.width, this.height);
@@ -320,7 +325,12 @@ class PhysicsEngine {
   
   recordEnergy(ek, ep) {
     const et = ek + ep;
-    this.energyHistory.push({ time: this.simTime, ek, ep, et });
+    const lastPoint = this.energyHistory[this.energyHistory.length - 1];
+    if (lastPoint && lastPoint.time === this.simTime) {
+      Object.assign(lastPoint, { ek, ep, et });
+    } else {
+      this.energyHistory.push({ time: this.simTime, ek, ep, et });
+    }
     if (this.energyHistory.length > this.maxHistoryLength) {
       this.energyHistory.shift();
     }

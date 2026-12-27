@@ -13,6 +13,7 @@ class ProjectileSimulation {
     this.mass = 2.0; // kg
     this.drag = 0.05; // Coeficiente de resistencia del aire (0 a 0.5)
     this.targetDist = 100; // m
+    this.viewWidth = 140;
     
     // Estado actual
     this.reset();
