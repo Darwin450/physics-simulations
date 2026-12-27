@@ -77,7 +77,9 @@ class UIController {
     // Controles de reproducción
     this.playBtn.addEventListener('click', () => {
       this.engine.togglePlay();
-      this.playBtn.innerHTML = this.engine.isRunning ? '⏸ PAUSAR' : '▶ REANUDAR';
+      const icon = this.engine.isRunning ? 'icon-pause' : 'icon-play';
+      const label = this.engine.isRunning ? 'PAUSAR' : 'REANUDAR';
+      this.playBtn.innerHTML = `<svg class="ui-icon" aria-hidden="true"><use href="#${icon}"></use></svg><span>${label}</span>`;
       if (this.engine.isRunning) {
         this.playBtn.classList.add('btn-primary');
       } else {
@@ -143,10 +145,10 @@ class UIController {
       this.addSlider('Gravedad (g)', 1.6, 25, sim.gravity, 'm/s²', (v) => sim.gravity = v);
       this.addSlider('Resistencia del Aire', 0, 0.3, sim.drag, '', (v) => sim.drag = v);
       
-      this.addPreset('🌍 Tierra', () => { sim.gravity = 9.81; sim.drag = 0.05; sim.reset(); this.renderControls(simKey); });
-      this.addPreset('🌙 Luna', () => { sim.gravity = 1.62; sim.drag = 0; sim.reset(); this.renderControls(simKey); });
-      this.addPreset('🔴 Marte', () => { sim.gravity = 3.71; sim.drag = 0.01; sim.reset(); this.renderControls(simKey); });
-      this.addPreset('⚡ Júpiter', () => { sim.gravity = 24.79; sim.drag = 0.1; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Tierra', () => { sim.gravity = 9.81; sim.drag = 0.05; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Luna', () => { sim.gravity = 1.62; sim.drag = 0; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Marte', () => { sim.gravity = 3.71; sim.drag = 0.01; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Júpiter', () => { sim.gravity = 24.79; sim.drag = 0.1; sim.reset(); this.renderControls(simKey); });
     } else if (simKey === 'newton') {
       if (sim.mode === 'incline') {
         this.addSlider('Masa del Bloque (m)', 1, 30, sim.mass, 'kg', (v) => { sim.mass = v; sim.reset(); });
@@ -158,23 +160,23 @@ class UIController {
         this.addSlider('Masa 2 (m₂)', 1, 20, sim.m2, 'kg', (v) => { sim.m2 = v; sim.reset(); });
       }
       
-      this.addPreset('📐 Plano Inclinado', () => { sim.mode = 'incline'; sim.reset(); this.renderControls(simKey); });
-      this.addPreset('⚙️ Máquina de Atwood', () => { sim.mode = 'atwood'; sim.reset(); this.renderControls(simKey); });
-      this.addPreset('🧊 Plano Sin Fricción', () => { sim.mode = 'incline'; sim.mu = 0; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Plano inclinado', () => { sim.mode = 'incline'; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Máquina de Atwood', () => { sim.mode = 'atwood'; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Plano sin fricción', () => { sim.mode = 'incline'; sim.mu = 0; sim.reset(); this.renderControls(simKey); });
     } else if (simKey === 'pendulum') {
       this.addSlider('Longitud L₁', 1, 6, sim.l1, 'm', (v) => { sim.l1 = v; sim.reset(); });
       this.addSlider('Longitud L₂', 1, 6, sim.l2, 'm', (v) => { sim.l2 = v; sim.reset(); });
       this.addSlider('Fricción / Amortiguamiento', 0, 0.02, sim.damping, '', (v) => sim.damping = v);
       
-      this.addPreset('🌀 Péndulo Doble (Caos)', () => { sim.mode = 'double'; sim.reset(); });
-      this.addPreset('📐 Péndulo Simple', () => { sim.mode = 'simple'; sim.reset(); });
+      this.addPreset('Péndulo doble (caos)', () => { sim.mode = 'double'; sim.reset(); });
+      this.addPreset('Péndulo simple', () => { sim.mode = 'simple'; sim.reset(); });
     } else if (simKey === 'collisions') {
       this.addSlider('Masa 1 (m₁)', 0.5, 10, sim.mass1, 'kg', (v) => { sim.mass1 = v; this.engine.resetTime(); this.persistCollisionSettings(); });
       this.addSlider('Velocidad 1 (v₁)', -8, 8, sim.velocity1, 'm/s', (v) => { sim.velocity1 = v; this.engine.resetTime(); this.persistCollisionSettings(); });
       this.addSlider('Masa 2 (m₂)', 0.5, 10, sim.mass2, 'kg', (v) => { sim.mass2 = v; this.engine.resetTime(); this.persistCollisionSettings(); });
       this.addSlider('Velocidad 2 (v₂)', -8, 8, sim.velocity2, 'm/s', (v) => { sim.velocity2 = v; this.engine.resetTime(); this.persistCollisionSettings(); });
 
-      this.addPreset('⚖️ Masas iguales', () => {
+      this.addPreset('Masas iguales', () => {
         sim.mass1 = 2;
         sim.mass2 = 2;
         sim.velocity1 = 4;
@@ -183,7 +185,7 @@ class UIController {
         this.persistCollisionSettings();
         this.renderControls(simKey);
       });
-      this.addPreset('🧱 Objeto pesado', () => {
+      this.addPreset('Objeto pesado', () => {
         sim.mass1 = 1;
         sim.mass2 = 6;
         sim.velocity1 = 6;
@@ -194,10 +196,10 @@ class UIController {
       });
     } else if (simKey === 'orbits') {
       this.addSlider('Masa Solar', 200, 3000, sim.star.m, 'kg', (v) => sim.star.m = v);
-      this.addPreset('🪐 Sistema Solar', () => sim.reset());
+      this.addPreset('Sistema solar', () => sim.reset());
     } else if (simKey === 'electrostatics') {
       this.addSlider('Constante Coulomb (k)', 20, 300, sim.k, '', (v) => sim.k = v);
-      this.addPreset('⚡ Dipolo Eléctrico', () => sim.reset());
+      this.addPreset('Dipolo eléctrico', () => sim.reset());
     } else if (simKey === 'thermodynamics') {
       this.addSlider('Temperatura (T)', -100, 500, sim.T, '°C', (v) => sim.T = v);
 
@@ -205,12 +207,12 @@ class UIController {
         this.addSlider('Longitud Inicial (L₀)', 2, 20, sim.L0, 'm', (v) => sim.L0 = v);
       }
 
-      this.addPreset('🔓 Sistema Abierto', () => { sim.mode = 'open_system'; sim.reset(); this.updateInfoCard(simKey); });
-      this.addPreset('🔒 Sistema Cerrado', () => { sim.mode = 'closed_system'; sim.reset(); this.updateInfoCard(simKey); });
-      this.addPreset('🛡️ Sistema Aislado', () => { sim.mode = 'isolated_system'; sim.reset(); this.updateInfoCard(simKey); });
-      this.addPreset('🟠 Dilatación Cobre', () => { sim.mode = 'rod'; sim.material = 'copper'; sim.reset(); this.renderControls(simKey); });
-      this.addPreset('🌗 Lámina Bimetálica', () => { sim.mode = 'bimetallic'; sim.reset(); this.renderControls(simKey); });
-      this.addPreset('💨 Pistón Gas Ideal', () => { sim.mode = 'gas'; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Sistema abierto', () => { sim.mode = 'open_system'; sim.reset(); this.updateInfoCard(simKey); });
+      this.addPreset('Sistema cerrado', () => { sim.mode = 'closed_system'; sim.reset(); this.updateInfoCard(simKey); });
+      this.addPreset('Sistema aislado', () => { sim.mode = 'isolated_system'; sim.reset(); this.updateInfoCard(simKey); });
+      this.addPreset('Dilatación del cobre', () => { sim.mode = 'rod'; sim.material = 'copper'; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Lámina bimetálica', () => { sim.mode = 'bimetallic'; sim.reset(); this.renderControls(simKey); });
+      this.addPreset('Pistón de gas ideal', () => { sim.mode = 'gas'; sim.reset(); this.renderControls(simKey); });
     }
   }
 
@@ -308,87 +310,87 @@ class UIController {
     const sim = this.simulations[simKey];
     
     let info = {
-      icon: "🎯",
+      icon: "icon-projectile",
       title: "Tiro Parabólico",
       desc: "Estudia la trayectoria parabólica producida por la aceleración de gravedad g y la resistencia del aire.",
-      formula: "📐 Fórmula: y(t) = y₀ + v₀y·t - ½g·t²  |  v_x = v₀·cos(θ)"
+      formula: "Fórmula: y(t) = y₀ + v₀y·t - ½g·t²  |  v_x = v₀·cos(θ)"
     };
     
     if (simKey === 'projectile') {
       info = {
-        icon: "🎯",
+        icon: "icon-projectile",
         title: "Tiro Parabólico",
         desc: "Estudia la trayectoria parabólica producida por la aceleración de gravedad g y la resistencia del aire.",
-        formula: "📐 Fórmula: y(t) = y₀ + v₀y·t - ½g·t²  |  v_x = v₀·cos(θ)"
+        formula: "Fórmula: y(t) = y₀ + v₀y·t - ½g·t²  |  v_x = v₀·cos(θ)"
       };
     } else if (simKey === 'newton') {
       info = {
-        icon: "⚖️",
+        icon: "icon-newton",
         title: "Leyes de Newton & Dinámica",
         desc: "Demuestra la 2ª Ley F_neta = m·a en planos inclinados con fricción f_k = μ·N y la aceleración en poleas atwood.",
-        formula: "📐 2ª Ley: F_neta = m · a  |  Diagrama de Cuerpo Libre (N, W, f_k)"
+        formula: "2ª Ley: F_neta = m · a  |  Diagrama de Cuerpo Libre (N, W, f_k)"
       };
     } else if (simKey === 'pendulum') {
       info = {
-        icon: "🌀",
+        icon: "icon-pendulum",
         title: "Péndulo y Caos",
         desc: "Demuestra la dinámica caótica del péndulo doble, sensible a fluctuaciones infinitésimas en sus ángulos iniciales.",
-        formula: "📐 Ecuación: d²θ/dt² + (g/L)·sin(θ) + c·v = 0"
+        formula: "Ecuación: d²θ/dt² + (g/L)·sin(θ) + c·v = 0"
       };
     } else if (simKey === 'collisions') {
       info = {
-        icon: "💥",
+        icon: "icon-collision",
         title: "Choques Elásticos 1D",
         desc: "Con masas iguales verás dos carritos; al elegir masas diferentes, un carrito y una motocicleta. Ajusta sus masas y velocidades para comparar el choque elástico.",
-        formula: "📐 v₁' = ((m₁−m₂)v₁ + 2m₂v₂)/(m₁+m₂)  |  v₂' = (2m₁v₁ + (m₂−m₁)v₂)/(m₁+m₂)"
+        formula: "v₁' = ((m₁−m₂)v₁ + 2m₂v₂)/(m₁+m₂)  |  v₂' = (2m₁v₁ + (m₂−m₁)v₂)/(m₁+m₂)"
       };
     } else if (simKey === 'orbits') {
       info = {
-        icon: "🪐",
+        icon: "icon-orbit",
         title: "Gravitación Universal",
         desc: "Visualiza órbitas planetarias elípticas de Kepler derivadas de la atracción gravitatoria proporcional a 1/r².",
-        formula: "📐 Ley de Newton: F = G · (m₁ · m₂) / r²"
+        formula: "Ley de Newton: F = G · (m₁ · m₂) / r²"
       };
     } else if (simKey === 'electrostatics') {
       info = {
-        icon: "⚡",
+        icon: "icon-electric",
         title: "Electrostática",
         desc: "Representa el campo eléctrico E en espacio 2D debido a cargas puntuales y la trayectoria de una partícula de prueba.",
-        formula: "📐 Ley de Coulomb: E = k · q / r²  |  F_eléctrica = q · E"
+        formula: "Ley de Coulomb: E = k · q / r²  |  F_eléctrica = q · E"
       };
     } else if (simKey === 'thermodynamics') {
       if (sim.mode === 'open_system') {
         info = {
-          icon: "🔓",
+          icon: "icon-thermo",
           title: "Sistema Abierto (Termodinámica)",
           desc: "Intercambia MATERIA (partículas salen libremente) y ENERGÍA (calor Q) con el medio ambiente.",
-          formula: "📐 dM/dt ≠ 0  |  dQ/dt ≠ 0  |  Ej: Vaso hirviendo destapado"
+          formula: "dM/dt ≠ 0  |  dQ/dt ≠ 0  |  Ej: Vaso hirviendo destapado"
         };
       } else if (sim.mode === 'closed_system') {
         info = {
-          icon: "🔒",
+          icon: "icon-thermo",
           title: "Sistema Cerrado (Termodinámica)",
           desc: "Intercambia ENERGÍA (calor/trabajo) con el entorno, pero la MATERIA se mantiene constante (no salen partículas).",
-          formula: "📐 Masa = Constante  |  dQ/dt ≠ 0  |  Ej: Olla hermética o pistón sellado"
+          formula: "Masa = Constante  |  dQ/dt ≠ 0  |  Ej: Olla hermética o pistón sellado"
         };
       } else if (sim.mode === 'isolated_system') {
         info = {
-          icon: "🛡️",
+          icon: "icon-thermo",
           title: "Sistema Aislado (Termodinámica)",
           desc: "NO intercambia MATERIA ni ENERGÍA con el entorno (Paredes adiabáticas y rígidas ideales).",
-          formula: "📐 Q = 0  |  W = 0  |  ΔE_interna = 0  |  Ej: Termo ideal / Universo"
+          formula: "Q = 0  |  W = 0  |  ΔE_interna = 0  |  Ej: Termo ideal / Universo"
         };
       } else {
         info = {
-          icon: "🔥",
+          icon: "icon-thermo",
           title: "Termodinámica & Dilatación",
           desc: "Muestra la expansión térmica lineal de sólidos ΔL = α L₀ ΔT, flexión bimetálica y trabajo de gases ideales en pistón PV=nRT.",
-          formula: "📐 Dilatación: ΔL = α · L₀ · (T - T₀)  |  Gas Ideal: P · V = n · R · T"
+          formula: "Dilatación: ΔL = α · L₀ · (T - T₀)  |  Gas Ideal: P · V = n · R · T"
         };
       }
     }
     
-    this.infoIcon.textContent = info.icon;
+    this.infoIcon.innerHTML = `<svg class="ui-icon" aria-hidden="true"><use href="#${info.icon}"></use></svg>`;
     this.infoTitle.textContent = info.title;
     this.infoDesc.textContent = info.desc;
     this.infoFormula.innerHTML = `<span>${info.formula}</span>`;

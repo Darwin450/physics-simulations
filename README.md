@@ -37,6 +37,11 @@ python -m http.server 8000
 
 Luego abre `http://localhost:8000`.
 
+## Identidad visual
+
+La interfaz utiliza iconos SVG lineales definidos localmente en `index.html`,
+sin depender de emojis ni de una biblioteca externa de iconos.
+
 ## Cómo ampliar el proyecto
 
 Cada simulación vive en su propio archivo dentro de `js/simulations/`.

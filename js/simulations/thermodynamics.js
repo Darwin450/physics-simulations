@@ -337,7 +337,7 @@ class ThermodynamicsSimulation {
       
       ctx.fillStyle = '#00ff9d';
       ctx.font = 'bold 12px Space Grotesk';
-      ctx.fillText('🔒 PARED DIATÉRMICA SELLADA: Intercambio de Calor (Masa Constante)', pLeft, pTop - 15);
+      ctx.fillText('PARED DIATÉRMICA SELLADA: Intercambio de calor (masa constante)', pLeft, pTop - 15);
       
     } else if (this.mode === 'isolated_system') {
       // Sistema Aislado: Doble Pared Adiabática (Aislamiento térmico + Sellado)
@@ -353,7 +353,7 @@ class ThermodynamicsSimulation {
       
       ctx.fillStyle = '#ffd166';
       ctx.font = 'bold 12px Space Grotesk';
-      ctx.fillText('🛡️ PARED ADIABÁTICA AISLADA: Sin Intercambio de Materia ni Energía', pLeft - 10, pTop - 22);
+      ctx.fillText('PARED ADIABÁTICA AISLADA: Sin intercambio de materia ni energía', pLeft - 10, pTop - 22);
     }
     
     // 2. Fuego / Fuente de Calor inferior (si no es aislado o si T > 20)
@@ -365,11 +365,11 @@ class ThermodynamicsSimulation {
       
       ctx.fillStyle = '#ff6b35';
       ctx.font = '12px Space Grotesk';
-      ctx.fillText('🔥 Calor Entrante (Q)', pLeft + w / 2 - 50, pBottom + 35);
+      ctx.fillText('Calor entrante (Q)', pLeft + w / 2 - 50, pBottom + 35);
     } else if (this.mode === 'isolated_system') {
       ctx.fillStyle = '#64748b';
       ctx.font = '12px Space Grotesk';
-      ctx.fillText('🚫 Aislamiento Adiabático (Q = 0, W = 0)', pLeft + w / 2 - 80, pBottom + 30);
+      ctx.fillText('Aislamiento adiabático (Q = 0, W = 0)', pLeft + w / 2 - 80, pBottom + 30);
     }
     
     // 3. Renderizar Partículas de Gas
